@@ -10,19 +10,24 @@ public class UserService {
 
     private final UserRepository userRepository;
 
+
+    //Importa o userRepository
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
+    //Consulta o usuario pelo ID
     public User getUserById(Integer id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("O usuario nao encontrado" + id));
     }
 
+    //Consulta todos os usuarios
     public Iterable<User> getAllUsers() {
         return userRepository.findAll();
     }
 
+    //Crie um novo usuario
     public String createUser(UserDTO userDTO){
         User user = new User();
 
@@ -34,6 +39,7 @@ public class UserService {
         return "Usuario criado com sucesso";
     }
 
+    //Atualiza um usuario ja 
     public User updateUser(Integer id, UserDTO userDTO){
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario nao encontrado" + id));
